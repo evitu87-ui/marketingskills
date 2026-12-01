@@ -99,9 +99,9 @@ svg { position: absolute; left: 0; top: 450px; }
 // `m` is the straight-line distance in metres from the project's Google Maps pin (01.12.2026):
 // Splash Park 241 m, Angel Cakes 197 m, mall entrance at Sam Edelman 497 m. DRAFT = not yet confirmed.
 const ROUTES = [
-  { name: 'Splash Park',       min: 3, m: 240, draft: true, d: 'M514 349 C486 322 490 280 519 252', pin: [519, 252], lab: [424, 246] },
-  { name: 'Ресторан в парке',  min: 3, m: 200, draft: true, d: 'M562 332 C568 308 550 286 522 277', pin: [522, 277], lab: [560, 266] },
-  { name: 'Dubai Hills Mall',  min: 6, m: 500, draft: true, d: 'M512 405 C460 412 400 372 350 336 C330 322 310 308 292 300', pin: [292, 300], lab: [300, 272] },
+  { name: 'Splash Park',       min: 3, m: 240, draft: false, d: 'M514 349 C486 322 490 280 519 252', pin: [519, 252], lab: [424, 246] },
+  { name: 'Ресторан в парке',  min: 3, m: 200, draft: false, d: 'M562 332 C568 308 550 286 522 277', pin: [522, 277], lab: [560, 266] },
+  { name: 'Dubai Hills Mall',  min: 5, m: 500, draft: false, d: 'M512 405 C460 412 400 372 350 336 C330 322 310 308 292 300', pin: [292, 300], lab: [300, 272] },
 ];
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
@@ -122,7 +122,7 @@ const items = ROUTES.map((r, i) => {
   const t = el('text', { x: r.lab[0] + 37, y: r.lab[1] - 2, 'font-size': 15, 'font-weight': 500, fill: '#ffffff', 'text-anchor': 'middle' }, badge);
   t.textContent = r.min + ' мин';
   const row = document.createElement('div'); row.className = 'row';
-  row.innerHTML = `<span class="n">${r.name}</span><span class="m">${r.min}<small>мин · ${r.m} м</small></span>`;
+  row.innerHTML = `<span class="n">${r.name}</span><span class="m">${r.min}<small>мин пешком</small></span>`;
   legend.appendChild(row);
   return { r, ref, len, glow, dash, dot, pin, badge, row };
 });

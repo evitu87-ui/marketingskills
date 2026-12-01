@@ -1,0 +1,16 @@
+{
+  "episode": "ep2-palace",
+  "voice_id": "nZfWWxVUSWzlefcLYp5Y",
+  "model": "eleven_v4",
+  "note": "tts = text sent to the voice model (names in Cyrillic so the Russian voice reads them); screen = wording approved by Vitaly on 01.12.2026",
+  "lines": [
+    {"n": 1, "scene": "park, walking to camera", "dur": 4.88, "tts": "[confident] Шесть квартир в Дубай Хиллс, которых нет у застройщика. Только переуступка.", "screen": "Шесть квартир в Dubai Hills, которых нет у застройщика. Только переуступка."},
+    {"n": 2, "scene": "at the screen, finger on the gold building", "dur": 5.2, "tts": "[calm] Пэлас Резиденсес от Эмаар. Дом стоит прямо в парке Дубай Хиллс.", "screen": "Palace Residences от Emaar. Дом стоит прямо в парке Dubai Hills."},
+    {"n": 3, "scene": "map, routes light up", "dur": 5.28, "tts": "[confident] До ресторана и Сплэш-парка — 3 минуты пешком. До Дубай Хиллс Молла — 5.", "screen": "До ресторана и Splash Park — 3 минуты пешком. До Dubai Hills Mall — 5."},
+    {"n": 4, "scene": "pool terrace", "dur": 10.16, "tts": "[confident] Все шесть — угловые, второй корпус, средние этажи. Вид на 180 градусов: парк, лагуна, Сплэш-парк и ресторан — без дома напротив.", "screen": "Все шесть — угловые, второй корпус, средние этажи. Вид на 180 градусов: парк, лагуна, Splash Park и ресторан — без дома напротив."},
+    {"n": 5, "scene": "prices on screen, Trakheesi QR", "dur": 13.2, "tts": "[calm] Две спальни, 104 метра — от 3,34 миллиона дирхамов. Три спальни с комнатой для персонала, 143 метра — от 4,95 миллиона.", "screen": "Две спальни, 104 м² — от 3,34 млн AED. Три спальни с комнатой для персонала, 143 м² — от 4,95 млн AED."},
+    {"n": 6, "scene": "payment status", "dur": 7.84, "tts": "[confident] 60% застройщику уже оплачено. Остальное — по графику до сдачи во 2 квартале 2028 года.", "screen": "60% застройщику уже оплачено. Остальное — по графику до сдачи во 2 квартале 2028 года."},
+    {"n": 7, "scene": "floor plan of the pair", "dur": 7.12, "tts": "[calm] Одна пара — на одном этаже. С согласия Эмаар их можно объединить в резиденцию 247 метров.", "screen": "Одна пара — на одном этаже. С согласия Emaar их можно объединить в резиденцию 247 м²."},
+    {"n": 8, "scene": "close-up, call to action", "dur": 4.4, "tts": "[warm] Номера юнитов и расчёт сделки — в Телеграме, ссылка в профиле.", "screen": "Номера юнитов и расчёт сделки — в Telegram, ссылка в профиле."}
+  ]
+}
