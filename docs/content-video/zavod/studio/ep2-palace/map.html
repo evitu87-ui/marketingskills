@@ -21,6 +21,16 @@ svg { position: absolute; left: 0; top: 450px; }
 .row .m { font-size: 56px; font-weight: 500; color: #f3d48a; white-space: nowrap; }
 .row .m small { font-size: 30px; font-weight: 400; color: #cdb98a; margin-left: 8px; }
 #draft { position: absolute; left: 72px; top: 180px; font-size: 22px; color: #ff8f8f; letter-spacing: 1px; }
+
+/* mode=screen: portrait wall-display variant (540x1350), map only, no routes */
+#cap { display: none; }
+body.screen #stage { width: 540px; height: 1350px; }
+body.screen #head, body.screen #legend, body.screen #draft, body.screen #routes, body.screen #pins { display: none; }
+body.screen svg { left: 0; top: 0; }
+body.screen #cap { display: block; position: absolute; left: 34px; right: 30px; top: 880px; }
+#cap .k { font-size: 17px; letter-spacing: 4px; color: #d9b45a; font-weight: 500; }
+#cap .t { font-size: 58px; line-height: 62px; font-weight: 300; margin-top: 12px; }
+#cap .s { font-size: 25px; line-height: 34px; color: #c9d3e6; margin-top: 18px; }
 </style>
 </head>
 <body>
@@ -81,6 +91,7 @@ svg { position: absolute; left: 0; top: 450px; }
     </g>
 
     <!-- the building -->
+    <g id="ripples"></g>
     <path id="plotGlow" d="M510 350 L575 328 L612 395 L520 455 Z" fill="#f2c95c" filter="url(#soft)"/>
     <path id="plot" d="M510 350 L575 328 L612 395 L520 455 Z" fill="#e7bd52" stroke="#fff3cf" stroke-width="1.6"/>
     <text x="624" y="410" font-size="14" fill="#f3d48a" font-weight="500" letter-spacing="1.5">PALACE</text>
@@ -92,6 +103,7 @@ svg { position: absolute; left: 0; top: 450px; }
   </svg>
 
   <div id="legend"></div>
+  <div id="cap"><div class="k">EMAAR · BRANDED RESIDENCES</div><div class="t">Palace<br>Residences</div><div class="s">Дом стоит прямо<br>в парке Dubai Hills</div></div>
 </div>
 
 <script>
@@ -155,6 +167,23 @@ window.render = function (t) {
     it.pin.setAttribute('opacity', k);
     it.badge.setAttribute('transform', `translate(${it.r.lab[0] + 37} ${it.r.lab[1] - 7}) scale(${pop.toFixed(3)}) translate(${-(it.r.lab[0] + 37)} ${-(it.r.lab[1] - 7)})`);
     it.row.style.opacity = 0.18 + 0.82 * k;
+  });
+};
+const Q = new URLSearchParams(location.search), SCREEN = Q.get('mode') === 'screen';
+const ripG = document.getElementById('ripples'), rips = [0, 1, 2].map(() => el('circle', { cx: 556, cy: 386, r: 0, fill: 'none', stroke: '#f3d48a', 'stroke-width': 1.6, opacity: 0 }, ripG));
+if (SCREEN) {
+  document.body.classList.add('screen');
+  const m = document.getElementById('map');
+  m.setAttribute('viewBox', '379 -3 415 1038'); m.setAttribute('width', 540); m.setAttribute('height', 1350);
+  const g = m.querySelector('rect'); g.setAttribute('x', 300); g.setAttribute('y', -60); g.setAttribute('width', 600); g.setAttribute('height', 1200);
+}
+const baseRender = window.render;
+window.render = function (t) {
+  baseRender(t);
+  rips.forEach((c, i) => {
+    if (!SCREEN) return;
+    const q = ((t * 0.6 + i / 3) % 1);
+    c.setAttribute('r', 30 + q * 120); c.setAttribute('opacity', (1 - q) * 0.75);
   });
 };
 window.render(new URLSearchParams(location.search).get('t') ? +new URLSearchParams(location.search).get('t') : 6);

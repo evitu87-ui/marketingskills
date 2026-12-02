@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Palace Residences — graphic scenes</title>
+<style>
+@font-face { font-family: Plex; font-weight: 300; src: url('../../fonts/IBMPlexSans-Light.ttf'); }
+@font-face { font-family: Plex; font-weight: 400; src: url('../../fonts/IBMPlexSans-Regular.ttf'); }
+@font-face { font-family: Plex; font-weight: 500; src: url('../../fonts/IBMPlexSans-Medium.ttf'); }
+html, body { margin: 0; background: #070c16; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Plex, sans-serif; color: #fff; background: #070c16; }
+#bg { position: absolute; inset: -40px; background-size: cover; background-position: center; transform-origin: 50% 40%; }
+#shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,12,22,.78) 0%, rgba(7,12,22,.55) 40%, rgba(7,12,22,.88) 100%); }
+.scene { position: absolute; inset: 0; display: none; }
+.kicker { position: absolute; left: 72px; right: 72px; top: 250px; font-size: 27px; letter-spacing: 6px; color: #d9b45a; font-weight: 500; }
+.gold { color: #f3d48a; }
+
+/* scene 5: prices */
+.card { position: absolute; left: 60px; right: 60px; height: 430px; border-radius: 34px; background: rgba(11,18,32,.82);
+  border: 1.5px solid rgba(217,180,90,.45); box-sizing: border-box; padding: 44px 48px; }
+.card .h { font-size: 62px; font-weight: 400; line-height: 68px; width: 620px; }
+.card .a { font-size: 38px; color: #c9d3e6; margin-top: 14px; }
+.card .p { position: absolute; left: 48px; bottom: 40px; font-size: 104px; font-weight: 500; color: #f3d48a; white-space: nowrap; }
+.card .p small { font-size: 46px; font-weight: 400; color: #e6d4a6; margin: 0 14px 0 0; }
+.card .p em { font-style: normal; font-size: 50px; font-weight: 400; color: #e6d4a6; margin-left: 14px; }
+.card .qr { position: absolute; right: 40px; top: 40px; width: 212px; text-align: center; }
+.card .qr img { width: 212px; height: 212px; border-radius: 14px; background: #fff; padding: 8px; box-sizing: border-box; display: block; }
+.card .qr span { display: block; font-size: 19px; color: #aeb9cf; margin-top: 8px; letter-spacing: .5px; }
+#foot5 { position: absolute; left: 72px; right: 72px; top: 1318px; font-size: 30px; line-height: 42px; color: #c9d3e6; }
+
+/* scene 6: paid share */
+#ring { position: absolute; left: 240px; top: 380px; }
+#pct { position: absolute; left: 0; right: 0; top: 548px; text-align: center; font-size: 210px; font-weight: 300; line-height: 230px; }
+#pct small { font-size: 100px; color: #f3d48a; }
+#paid { position: absolute; left: 0; right: 0; top: 1020px; text-align: center; font-size: 54px; }
+#rest { position: absolute; left: 72px; right: 72px; top: 1170px; border-top: 1px solid rgba(217,180,90,.4); padding-top: 34px; }
+#rest .l { font-size: 36px; color: #c9d3e6; }
+#rest .d { font-size: 86px; font-weight: 400; color: #f3d48a; margin-top: 8px; }
+#rest .n { font-size: 30px; color: #aeb9cf; margin-top: 6px; }
+
+/* scene 7: combined pair */
+.plan { position: absolute; left: 90px; width: 900px; height: 420px; border-radius: 26px; background: #fbf8f1 center/contain no-repeat; box-sizing: border-box; border: 3px solid transparent; }
+.plan b { position: absolute; left: 26px; top: 18px; font-size: 30px; font-weight: 500; color: #1a2233; background: rgba(251,248,241,.9); padding: 2px 10px; border-radius: 8px; }
+#plus { position: absolute; left: 0; right: 0; text-align: center; font-size: 90px; font-weight: 300; color: #f3d48a; line-height: 90px; }
+#frame { position: absolute; left: 74px; width: 932px; border: 3px solid #f3d48a; border-radius: 36px; box-shadow: 0 0 46px rgba(243,212,138,.45); }
+#sum { position: absolute; left: 0; right: 0; top: 1296px; text-align: center; font-size: 150px; font-weight: 400; color: #f3d48a; line-height: 160px; }
+#sum small { font-size: 70px; }
+#sub7 { position: absolute; left: 0; right: 0; top: 1462px; text-align: center; font-size: 38px; color: #c9d3e6; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><div id="shade"></div>
+
+  <div class="scene" id="s5">
+    <div class="kicker">ПЕРЕУСТУПКА · КОРПУС 2 · ВИД НА ПАРК</div>
+    <div class="card" id="cA" style="top:340px">
+      <div class="h">2 спальни</div><div class="a" id="aA">104 м² · угловая · 2 балкона</div>
+      <div class="p" id="pA"><small>от</small><span>0</span><em>млн AED</em></div>
+      <div class="qr"><img id="qA"><span>Trakheesi</span></div>
+    </div>
+    <div class="card" id="cB" style="top:810px">
+      <div class="h">3 спальни + комната персонала</div><div class="a" id="aB">143 м² · угловая · 2 балкона</div>
+      <div class="p" id="pB"><small>от</small><span>0</span><em>млн AED</em></div>
+      <div class="qr"><img id="qB"><span>Trakheesi</span></div>
+    </div>
+    <div id="foot5">Цены собственников. Регистрационный сбор 4% и сбор застройщика за переоформление оплачивает покупатель.</div>
+  </div>
+
+  <div class="scene" id="s6">
+    <div class="kicker">ЧТО УЖЕ ОПЛАЧЕНО</div>
+    <svg id="ring" width="600" height="600" viewBox="0 0 600 600">
+      <circle cx="300" cy="300" r="262" fill="rgba(7,12,22,.55)" stroke="rgba(255,255,255,.16)" stroke-width="22"/>
+      <circle id="arc" cx="300" cy="300" r="262" fill="none" stroke="#f3d48a" stroke-width="22" stroke-linecap="round" transform="rotate(-90 300 300)"/>
+    </svg>
+    <div id="pct"><span>0</span><small>%</small></div>
+    <div id="paid">уже оплачено застройщику</div>
+    <div id="rest"><div class="l">Остальное — по графику застройщика</div><div class="d">2 квартал 2028</div><div class="n">сдача по договору</div></div>
+  </div>
+
+  <div class="scene" id="s7">
+    <div class="kicker">ОДИН ЭТАЖ · ДВЕ КВАРТИРЫ РЯДОМ</div>
+    <div id="frame"></div>
+    <div class="plan" id="p2"><b>2 спальни · 104 м²</b></div>
+    <div id="plus">+</div>
+    <div class="plan" id="p3"><b>3 спальни · 143 м²</b></div>
+    <div id="sum"><span>104</span> <small>м²</small></div>
+    <div id="sub7">5 спален · 4 балкона · с согласия Emaar</div>
+  </div>
+</div>
+
+<script>
+// Query: scene=5|6|7, a=<absolute folder with bg_hero.jpg, bg_park.jpg, plan2.jpg, plan3.jpg, qr1.png, qr2.png>
+const Q = new URLSearchParams(location.search), SCENE = Q.get('scene') || '5', A = 'file://' + (Q.get('a') || '') + '/';
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const appear = (e, t, t0, d = 0.45, dy = 40) => { const k = ease((t - t0) / d); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * dy}px)`; return k; };
+const money = v => v.toFixed(2).replace('.', ',');
+
+$('s' + SCENE).style.display = 'block';
+$('bg').style.backgroundImage = `url('${A}${SCENE === '6' ? 'bg_park.jpg' : 'bg_hero.jpg'}')`;
+if (SCENE === '7') { $('bg').style.filter = 'blur(14px) brightness(.5)'; }
+else { $('bg').style.filter = SCENE === '5' ? 'blur(7px) brightness(.75)' : 'blur(3px) brightness(.8)'; }
+$('qA').src = A + 'qr1.png'; $('qB').src = A + 'qr2.png';
+$('p2').style.backgroundImage = `url('${A}plan2.jpg')`; $('p3').style.backgroundImage = `url('${A}plan3.jpg')`;
+const C = 2 * Math.PI * 262; $('arc').setAttribute('stroke-dasharray', `0 ${C}`);
+
+// Everything on screen is a function of t (seconds from the start of the voice line).
+window.render = function (t) {
+  $('bg').style.transform = `scale(${1 + 0.05 * clamp(t / 13)})`;
+  document.querySelectorAll('.kicker').forEach(k => appear(k, t, 0.0, 0.4, 20));
+  if (SCENE === '5') {
+    appear($('cA'), t, 0.05); appear($('aA'), t, 0.85, 0.35, 16);
+    const a = ease((t - 2.55) / 0.9); $('pA').style.opacity = clamp((t - 2.45) / 0.3); $('pA').querySelector('span').textContent = money(3.34 * a);
+    appear($('cB'), t, 6.05); appear($('aB'), t, 8.3, 0.35, 16);
+    const b = ease((t - 10.3) / 0.9); $('pB').style.opacity = clamp((t - 10.2) / 0.3); $('pB').querySelector('span').textContent = money(4.95 * b);
+    appear($('foot5'), t, 11.6, 0.5, 16);
+  }
+  if (SCENE === '6') {
+    const k = ease((t - 0.05) / 1.3);
+    $('arc').setAttribute('stroke-dasharray', `${C * 0.6 * k} ${C}`);
+    $('pct').querySelector('span').textContent = Math.round(60 * k);
+    appear($('paid'), t, 0.95, 0.4, 20);
+    appear($('rest'), t, 2.95, 0.5, 30);
+  }
+  if (SCENE === '7') {
+    const m = ease((t - 3.6) / 0.7);                    // the two plans close up into one residence
+    const y2 = 330 + 24 * m, y3 = 846 - 24 * m;
+    $('p2').style.top = y2 + 'px'; $('p3').style.top = y3 + 'px';
+    appear($('p2'), t, 0.05); const k3 = ease((t - 0.45) / 0.45); $('p3').style.opacity = k3;
+    $('plus').style.top = '753px'; $('plus').style.opacity = clamp((t - 0.9) / 0.3) * (1 - m);
+    $('frame').style.top = (y2 - 16) + 'px'; $('frame').style.height = (y3 + 420 - y2 + 26) + 'px'; $('frame').style.opacity = m;
+    const s = ease((t - 5.2) / 0.9); $('sum').style.opacity = clamp((t - 4.6) / 0.4);
+    $('sum').querySelector('span').textContent = Math.round(104 + 143 * s);
+    appear($('sub7'), t, 2.4, 0.45, 16);
+  }
+};
+window.render(Q.get('t') ? +Q.get('t') : 99);
+</script>
+</body>
+</html>
