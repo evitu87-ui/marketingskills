@@ -13,7 +13,7 @@ body.screen #stage { width: 540px; height: 1350px; }
 #gl, #gl canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 #fade { position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(7,12,22,.92) 0%, rgba(7,12,22,.55) 14%, rgba(7,12,22,0) 26%, rgba(7,12,22,0) 58%, rgba(7,12,22,.9) 68%, #070c16 76%); }
-body.units #fade { background: linear-gradient(180deg, rgba(7,12,22,.92) 0%, rgba(7,12,22,.5) 13%, rgba(7,12,22,0) 24%, rgba(7,12,22,0) 70%, rgba(7,12,22,.85) 84%, #070c16 94%); }
+body.units #fade, body.hook #fade { background: linear-gradient(180deg, rgba(7,12,22,.92) 0%, rgba(7,12,22,.5) 13%, rgba(7,12,22,0) 24%, rgba(7,12,22,0) 70%, rgba(7,12,22,.85) 84%, #070c16 94%); }
 body.screen #fade { background: linear-gradient(180deg, rgba(7,12,22,.6) 0%, rgba(7,12,22,0) 12%, rgba(7,12,22,0) 56%, rgba(7,12,22,.92) 66%, #070c16 74%); }
 #head { position: absolute; left: 72px; right: 72px; top: 236px; }
 #kicker { font-size: 26px; letter-spacing: 7px; color: #d9b45a; font-weight: 500; }
@@ -32,7 +32,8 @@ body.screen #fade { background: linear-gradient(180deg, rgba(7,12,22,.6) 0%, rgb
 .lab.pin.big b { font-size: 40px; } .lab.pin.big span { font-size: 24px; }
 body.screen .lab.tag { font-size: 14px; letter-spacing: 2px; }
 #cap { display: none; position: absolute; left: 34px; right: 30px; top: 910px; }
-body.screen #cap { display: block; } body.screen #head, body.screen #legend, body.units #legend { display: none; }
+body.screen #cap { display: block; } body.screen #head, body.screen #legend, body.units #legend, body.hook #legend { display: none; }
+body.nolegend #legend { display: none; }
 #cap .k { font-size: 17px; letter-spacing: 4px; color: #d9b45a; font-weight: 500; }
 #cap .t { font-size: 58px; line-height: 62px; font-weight: 300; margin-top: 12px; }
 #cap .s { font-size: 25px; line-height: 34px; color: #c9d3e6; margin-top: 18px; }
@@ -51,6 +52,8 @@ body.screen #cap { display: block; } body.screen #head, body.screen #legend, bod
   const q = new URLSearchParams(location.search), mode = q.get('mode') || 'full';
   document.body.classList.add(mode);
   if (mode === 'units') { document.getElementById('kicker').textContent = 'ГДЕ РАСПОЛОЖЕНЫ ЮНИТЫ'; document.getElementById('title').innerHTML = 'Самый видовой<br>угол дома'; }
+  if (q.get('legend') === '0') document.body.classList.add('nolegend');   // captions take the place of the legend
+  if (mode === 'hook') { document.getElementById('kicker').textContent = 'PALACE RESIDENCES · DUBAI HILLS · EMAAR'; document.getElementById('title').innerHTML = '962 квартиры<br>в комплексе'; }
   document.write('<script src="file://' + (q.get('b') || 'map3d.bundle.js') + '"><\/script>');
 </script>
 </body>

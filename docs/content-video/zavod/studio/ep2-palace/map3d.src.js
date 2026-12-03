@@ -1,6 +1,6 @@
 // 3D district map for the Palace Residences episode: extruded mall, three Palace towers, park, routes.
 // Bundle:  esbuild map3d.src.js --bundle --format=iife --minify --outfile=BUNDLE.js   (three from npm)
-// Page:    map3d.html?b=/abs/path/BUNDLE.js&mode=full|screen|units   -> window.render(t)
+// Page:    map3d.html?b=/abs/path/BUNDLE.js&mode=full|screen|units|hook   -> window.render(t)
 import * as THREE from 'three';
 
 const Q = new URLSearchParams(location.search);
@@ -194,6 +194,9 @@ window.render = function (t) {
     camera.setViewOffset(W, H, 14, 150, W, H);
     orbit(new THREE.Vector3(556, 20, 392), 470, 52, -24 + 14 * ease(t / 6));
     place(labPark, anchors.park, 1);
+  } else if (MODE === 'hook') {              // opening shot: a slow arc toward the three towers, no routes yet
+    camera.setViewOffset(W, H, 0, -70, W, H);
+    orbit(new THREE.Vector3(556, 20, 392), 640 - 110 * ease(t / 4), 55, -34 + 24 * ease(t / 4));
   } else {                                   // units: seen from over the park, looking back at the corner stack
     camera.setViewOffset(W, H, 0, 120, W, H);
     orbit(new THREE.Vector3(tip[0] + 6, 30, tip[1] + 10), 400 - 40 * ease(t / 5), 60, 196 + 22 * ease(t / 5));
