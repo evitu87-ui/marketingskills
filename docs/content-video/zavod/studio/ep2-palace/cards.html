@@ -46,6 +46,18 @@ html, body { margin: 0; background: #070c16; }
 #sum { position: absolute; left: 0; right: 0; top: 1196px; text-align: center; font-size: 150px; font-weight: 400; color: #f3d48a; line-height: 160px; }
 #sum small { font-size: 70px; }
 #sub7 { position: absolute; left: 0; right: 0; top: 1356px; text-align: center; font-size: 38px; color: #c9d3e6; }
+
+/* scene 5: floor plan, price and permit QR together */
+.unit { position: absolute; left: 54px; right: 54px; height: 520px; border-radius: 30px; background: rgba(11,18,32,.9); border: 1.5px solid rgba(217,180,90,.45); overflow: hidden; }
+.pimg { height: 332px; background: #fbf8f1 center/contain no-repeat; }
+.urow { display: flex; align-items: center; gap: 18px; height: 188px; padding: 0 26px 0 30px; }
+.ul b { display: block; font-size: 48px; font-weight: 500; line-height: 56px; white-space: nowrap; }
+.ul span { display: block; font-size: 25px; color: #c9d3e6; margin-top: 4px; white-space: nowrap; }
+.up { margin-left: auto; font-size: 30px; color: #e6d4a6; white-space: nowrap; }
+.up i { font-style: normal; font-size: 78px; font-weight: 500; color: #f3d48a; margin: 0 8px 0 6px; }
+.uq { width: 136px; text-align: center; flex: none; }
+.uq img { width: 136px; height: 136px; border-radius: 10px; background: #fff; padding: 5px; box-sizing: border-box; display: block; }
+.uq span { display: block; font-size: 15px; color: #aeb9cf; margin-top: 3px; letter-spacing: .5px; }
 </style>
 </head>
 <body>
@@ -54,17 +66,16 @@ html, body { margin: 0; background: #070c16; }
 
   <div class="scene" id="s5">
     <div class="kicker">ПЕРЕУСТУПКА · КОРПУС 2 · ВИД НА ПАРК</div>
-    <div class="card" id="cA" style="top:340px">
-      <div class="h">2 спальни</div><div class="a" id="aA">104 м² · угловая · 2 балкона</div>
-      <div class="p" id="pA"><small>от</small><span>0</span><em>млн AED</em></div>
-      <div class="qr"><img id="qA"><span>Trakheesi</span></div>
+    <div class="unit" id="uA" style="top:322px">
+      <div class="pimg" id="iA"></div>
+      <div class="urow"><div class="ul"><b>2 спальни</b><span>104 м² · 2 балкона</span></div>
+        <div class="up" id="pA">от <i>3,34</i> млн AED</div><div class="uq"><img id="qA"><span>Trakheesi</span></div></div>
     </div>
-    <div class="card" id="cB" style="top:810px">
-      <div class="h">3 спальни + комната персонала</div><div class="a" id="aB">143 м² · угловая · 2 балкона</div>
-      <div class="p" id="pB"><small>от</small><span>0</span><em>млн AED</em></div>
-      <div class="qr"><img id="qB"><span>Trakheesi</span></div>
+    <div class="unit" id="uB" style="top:868px">
+      <div class="pimg" id="iB"></div>
+      <div class="urow"><div class="ul"><b>3 спальни</b><span>143 м² · комната персонала</span></div>
+        <div class="up" id="pB">от <i>4,95</i> млн AED</div><div class="uq"><img id="qB"><span>Trakheesi</span></div></div>
     </div>
-    <div id="foot5">Цены собственников. Регистрационный сбор 4% и сбор застройщика за переоформление оплачивает покупатель.</div>
   </div>
 
   <div class="scene" id="s6">
@@ -104,18 +115,16 @@ if (SCENE === '7') { $('bg').style.filter = 'blur(14px) brightness(.5)'; }
 else { $('bg').style.filter = SCENE === '5' ? 'blur(7px) brightness(.75)' : 'blur(3px) brightness(.8)'; }
 $('qA').src = A + 'qr1.png'; $('qB').src = A + 'qr2.png';
 $('p2').style.backgroundImage = `url('${A}plan2.jpg')`; $('p3').style.backgroundImage = `url('${A}plan3.jpg')`;
+$('iA').style.backgroundImage = `url('${A}plan2.jpg')`; $('iB').style.backgroundImage = `url('${A}plan3.jpg')`;
 const C = 2 * Math.PI * 262; $('arc').setAttribute('stroke-dasharray', `0 ${C}`);
 
 // Everything on screen is a function of t (seconds from the start of the voice line).
 window.render = function (t) {
   $('bg').style.transform = `scale(${1 + 0.05 * clamp(t / 13)})`;
   document.querySelectorAll('.kicker').forEach(k => appear(k, t, 0.0, 0.4, 20));
-  if (SCENE === '5') {
-    appear($('cA'), t, 0.05); appear($('aA'), t, 0.85, 0.35, 16);
-    const a = ease((t - 2.55) / 0.9); $('pA').style.opacity = clamp((t - 2.45) / 0.3); $('pA').querySelector('span').textContent = money(3.34 * a);
-    appear($('cB'), t, 6.05); appear($('aB'), t, 8.3, 0.35, 16);
-    const b = ease((t - 10.3) / 0.9); $('pB').style.opacity = clamp((t - 10.2) / 0.3); $('pB').querySelector('span').textContent = money(4.95 * b);
-    appear($('foot5'), t, 11.6, 0.5, 16);
+  if (SCENE === '5') {                     // prices are shown as final values, never counted up: a paused frame must be true
+    appear($('uA'), t, 0.05); appear($('pA'), t, 2.5, 0.35, 14);
+    appear($('uB'), t, 6.05); appear($('pB'), t, 10.25, 0.35, 14);
   }
   if (SCENE === '6') {
     const k = ease((t - 0.05) / 1.3);
@@ -132,7 +141,7 @@ window.render = function (t) {
     $('plus').style.top = '718px'; $('plus').style.opacity = clamp((t - 0.9) / 0.3) * (1 - m);
     $('frame').style.top = (y2 - 16) + 'px'; $('frame').style.height = (y3 + 400 - y2 + 26) + 'px'; $('frame').style.opacity = m;
     const s = ease((t - 5.2) / 0.9); $('sum').style.opacity = clamp((t - 4.6) / 0.4);
-    $('sum').querySelector('span').textContent = Math.round(104 + 143 * s);
+    $('sum').querySelector('span').textContent = '247';
     appear($('sub7'), t, 2.4, 0.45, 16);
   }
 };
