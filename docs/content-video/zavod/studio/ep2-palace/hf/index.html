@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Palace Residences Dubai Hills — episode 2</title>
+    <!-- HyperFrames composition. Media lives in assets/ (not in the repository); captions.js is built by gen_captions.py. -->
+    <script src="assets/gsap.min.js"></script>
+    <script src="captions.js"></script>
+    <style>
+      @font-face { font-family: "Plex"; font-weight: 400; src: url("assets/fonts/ibm-plex-sans-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0400-04FF, U+2116; }
+      @font-face { font-family: "Plex"; font-weight: 400; src: url("assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+      @font-face { font-family: "Plex"; font-weight: 500; src: url("assets/fonts/ibm-plex-sans-cyrillic-500-normal.woff2") format("woff2"); unicode-range: U+0400-04FF, U+2116; }
+      @font-face { font-family: "Plex"; font-weight: 500; src: url("assets/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+      @font-face { font-family: "Plex"; font-weight: 700; src: url("assets/fonts/ibm-plex-sans-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0400-04FF, U+2116; }
+      @font-face { font-family: "Plex"; font-weight: 700; src: url("assets/fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+      :root { --ground: #070c16; --ink: #ffffff; --gold: #f3d48a; --gold-deep: #d9b45a; --dim: #9aa6bd; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Plex", sans-serif; color: var(--ink); background: var(--ground); }
+      .clip { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      video.scene { object-fit: cover; transform-origin: 50% 42%; }
+
+      /* soft vignette for the presenter scenes */
+      #vig { pointer-events: none; opacity: 0; background: linear-gradient(180deg, rgba(4, 7, 14, 0.62) 0%, rgba(4, 7, 14, 0.28) 14%, transparent 26%), radial-gradient(ellipse 78% 62% at 50% 44%, transparent 55%, rgba(4, 7, 14, 0.5) 100%); }
+
+      /* brand line at the top of presenter scenes (registry: tracking-in) */
+      #brand { pointer-events: none; }
+      #brand .b { position: absolute; left: 72px; top: 252px; font-size: 27px; font-weight: 500; color: var(--gold-deep); letter-spacing: 6px; white-space: nowrap; opacity: 0; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6); }
+      #brand .r { position: absolute; left: 72px; top: 300px; width: 240px; height: 2px; background: var(--gold-deep); transform-origin: 0 50%; transform: scaleX(0); }
+
+      /* captions (registry: caption-pill-karaoke, rebuilt for portrait and Cyrillic) */
+      #captions { pointer-events: none; }
+      .cg { position: absolute; left: 0; width: 1080px; top: 1432px; display: flex; justify-content: center; opacity: 0; }
+      .pill { padding: 18px 40px 20px; border-radius: 26px; background: rgba(9, 15, 28, 0.9); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.35); border: 1.5px solid rgba(217, 180, 90, 0.35);
+        font-size: 58px; font-weight: 700; line-height: 68px; white-space: nowrap; display: flex; gap: 16px; }
+      .pill span { color: var(--dim); display: inline-block; }
+
+      /* camera-flash cut (registry: editorial-flash-overlay) */
+      #flash { pointer-events: none; overflow: hidden; }
+      #flash .l { position: absolute; inset: -18%; opacity: 0; }
+      #f-wash { background: rgb(255 253 250); }
+      #f-core { background: radial-gradient(ellipse 92% 68% at 47% 40%, rgb(255 255 255) 0%, rgb(255 255 255 / 98%) 20%, rgb(255 253 250 / 86%) 45%, rgb(255 174 105 / 32%) 67%, transparent 86%); mix-blend-mode: screen; }
+      #f-sweep { background: linear-gradient(168deg, transparent 21%, rgb(255 174 105 / 10%) 38%, rgb(255 253 250 / 90%) 49%, rgb(255 255 255 / 98%) 53%, rgb(183 218 255 / 24%) 62%, transparent 79%); mix-blend-mode: screen; }
+
+      /* closing capsule (registry: cta-lockup) */
+      #cta { pointer-events: none; }
+      #cta .cap { position: absolute; left: 50%; top: 1262px; transform: translateX(-50%); padding: 22px 54px 24px; border-radius: 60px; background: var(--gold); color: #0b1220;
+        font-size: 56px; font-weight: 700; white-space: nowrap; box-shadow: 0 14px 44px rgba(243, 212, 138, 0.35); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-fps="30" data-width="1080" data-height="1920">
+      <!-- eight scenes, hard cuts on frame boundaries -->
+      <video id="v1" class="clip scene" src="assets/clips/s1.mp4" data-start="0" data-duration="4.9333" data-track-index="0" data-has-audio="true" data-volume="2.8" playsinline></video>
+      <video id="v2" class="clip scene" src="assets/clips/s2.mp4" data-start="4.9333" data-duration="5.2" data-track-index="0" data-has-audio="true" data-volume="2.8" playsinline></video>
+      <video id="v3" class="clip scene" src="assets/clips/s3.mp4" data-start="10.1333" data-duration="5.6" data-track-index="0" data-has-audio="true" data-volume="2.8" playsinline></video>
+      <video id="v4" class="clip scene" src="assets/clips/s4.mp4" data-start="15.7333" data-duration="10.1667" data-track-index="0" data-has-audio="true" data-volume="2.8" playsinline></video>
+      <video id="v5" class="clip scene" src="assets/clips/s5.mp4" data-start="25.9" data-duration="13.5" data-track-index="0" data-has-audio="true" data-volume="2.8" playsinline></video>
+      <video id="v6" class="clip scene" src="assets/clips/s6.mp4" data-start="39.4" data-duration="8.1" data-track-index="0" data-has-audio="true" data-volume="2.8" playsinline></video>
+      <video id="v7" class="clip scene" src="assets/clips/s7.mp4" data-start="47.5" data-duration="7.4" data-track-index="0" data-has-audio="true" data-volume="2.8" playsinline></video>
+      <video id="v8" class="clip scene" src="assets/clips/s8.mp4" data-start="54.9" data-duration="5.1" data-track-index="0" data-has-audio="true" data-volume="2.8" playsinline></video>
+
+      <audio id="music" src="assets/audio/music.mp3" data-start="0" data-duration="60" data-track-index="5" data-volume="0.14" data-fade-in="0.4" data-fade-out="1.6"></audio>
+
+      <div id="vig" class="clip" data-start="0" data-duration="60" data-track-index="1"></div>
+      <div id="brand" class="clip" data-start="0" data-duration="60" data-track-index="2"><div class="b">PALACE RESIDENCES · DUBAI HILLS</div><div class="r"></div></div>
+      <div id="captions" class="clip" data-start="0" data-duration="60" data-track-index="3"></div>
+      <div id="cta" class="clip" data-start="54.9" data-duration="5.1" data-track-index="3"><div class="cap">t.me/flatmarketdubai</div></div>
+      <div id="flash" class="clip" data-start="0" data-duration="60" data-track-index="4" aria-hidden="true">
+        <div id="f-wash" class="l"></div><div id="f-core" class="l"></div><div id="f-sweep" class="l"></div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 60, ease: "none" }, 0);
+
+      // scene starts; "p" marks scenes with the presenter in frame
+      const SC = [
+        { id: "#v1", s: 0, d: 4.9333, p: true }, { id: "#v2", s: 4.9333, d: 5.2, p: true }, { id: "#v3", s: 10.1333, d: 5.6 },
+        { id: "#v4", s: 15.7333, d: 10.1667, p: true }, { id: "#v5", s: 25.9, d: 13.5 }, { id: "#v6", s: 39.4, d: 8.1 },
+        { id: "#v7", s: 47.5, d: 7.4 }, { id: "#v8", s: 54.9, d: 5.1, p: true },
+      ];
+      const FLASH_AT = [10.1333, 25.9, 54.9];            // cuts that get the camera flash; the rest are punch-in cuts
+
+      // 1. every scene lands with a small push and leaves with a slight drift toward the cut
+      SC.forEach((c, i) => {
+        if (i > 0) tl.fromTo(c.id, { scale: c.p ? 1.07 : 1.04 }, { scale: 1, duration: 0.5, ease: "power3.out" }, c.s);
+        if (i < SC.length - 1) tl.to(c.id, { scale: 1.025, duration: 0.3, ease: "power2.in" }, c.s + c.d - 0.3);
+        tl.set("#vig", { opacity: c.p ? 1 : 0 }, c.s);
+      });
+
+      // 2. camera-flash cuts: the wash peaks on the cut itself and decays into the new scene
+      FLASH_AT.forEach((hit) => {
+        tl.to("#f-wash", { opacity: 0.9, duration: 0.05, ease: "power4.in" }, hit - 0.05);
+        tl.fromTo("#f-core", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.06, ease: "power4.in" }, hit - 0.06);
+        tl.fromTo("#f-sweep", { opacity: 0, yPercent: -12 }, { opacity: 0.9, yPercent: 6, duration: 0.05, ease: "power4.in" }, hit - 0.05);
+        tl.to("#f-wash", { opacity: 0, duration: 0.2, ease: "power3.out" }, hit);
+        tl.to("#f-core", { opacity: 0, scale: 1.18, duration: 0.36, ease: "power2.out" }, hit);
+        tl.to("#f-sweep", { opacity: 0, yPercent: 26, duration: 0.32, ease: "power2.out" }, hit);
+      });
+
+      // 3. brand line on the park, terrace and closing scenes
+      [[0.25, 4.6], [15.95, 25.6], [55.1, 59.6]].forEach(([a, b]) => {
+        tl.fromTo("#brand .b", { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, a);
+        tl.fromTo("#brand .r", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, a + 0.2);
+        tl.to("#brand .b", { opacity: 0, duration: 0.25, ease: "power2.in" }, b);
+        tl.to("#brand .r", { scaleX: 0, duration: 0.25, ease: "power2.in" }, b);
+      });
+
+      // 4. captions: one pill per phrase, the spoken word turns gold and stays white afterwards
+      const stage = document.getElementById("captions");
+      (window.CAPTIONS || []).forEach((g, gi) => {
+        const row = document.createElement("div"); row.className = "cg"; row.id = "cg" + gi;
+        const pill = document.createElement("div"); pill.className = "pill"; row.appendChild(pill);
+        g.w.forEach((w, wi) => {
+          const sp = document.createElement("span"); sp.textContent = w.t; sp.id = "cw" + gi + "_" + wi; pill.appendChild(sp);
+          tl.set(sp, { color: "#f3d48a" }, w.s);
+          tl.set(sp, { color: "#ffffff" }, Math.max(w.e, w.s + 0.08));
+        });
+        stage.appendChild(row);
+        tl.set(row, { opacity: 1 }, g.s);
+        tl.fromTo(pill, { y: 16, scale: 0.95 }, { y: 0, scale: 1, duration: 0.16, ease: "power3.out" }, g.s);
+        tl.set(row, { opacity: 0 }, g.e);
+      });
+
+      // 5. closing capsule pops under the brand line once the Telegram is named
+      tl.fromTo("#cta .cap", { opacity: 0, scale: 0.7, xPercent: -50, x: 0 }, { opacity: 1, scale: 1, xPercent: -50, duration: 0.45, ease: "back.out(1.8)" }, 56.9);
+      tl.to("#cta .cap", { scale: 1.05, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, 57.6);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
