@@ -1,0 +1,532 @@
+<title>Palace Residences Dubai Hills</title>
+<meta name="claude:search" content="Интерактивная страница для показа клиенту: шесть угловых квартир на переуступке в Palace Residences Dubai Hills Estate (Emaar, корпус 2). Вид из квартиры с точками, расположение юнитов на генплане и фасаде, таблица квартир с ценами и планировками, карта района Dubai Hills с соседними домами, фото района, шаги сделки и контакты брокера Flatmarket Dubai.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Rubik:wght@300..600&display=swap">
+<style>
+/* Layout: one long page for a tablet in a client meeting. Dark "ink" and light "cream" bands alternate
+   (Flatmarket Dubai design system); each band holds one interactive piece: view, unit position, units, district map. */
+:root {
+  --ink: #0E2A2A; --cream: #F3EFE6; --paper: #FBF9F4; --teal: #0D7272; --teal-deep: #0A5A5A; --aqua: #5FB8B0;
+  --orange: #E07818; --orange-text: #A9560C; --gold: #E2B979; --mark: #E5402E;
+  --text-on-cream: #14201F; --soft-on-ink: #BFD8D5; --muted-on-ink: #7FA3A0; --soft-on-cream: #4A5856; --muted-on-cream: #6B7472;
+  --line-on-ink: #2C4A4A; --line-on-cream: #D8D2C4; --tint-on-teal: #D6EFEC;
+  --display: "Cormorant Garamond", Georgia, serif; --sans: "Rubik", Arial, sans-serif;
+  --gutter-l: max(20px, env(safe-area-inset-left, 0px)); --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ink); color: var(--cream); font-family: var(--sans); font-weight: 300; font-size: 17px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--ink); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+img { display: block; }
+
+.band { padding-block: clamp(44px, 7vw, 88px); scroll-margin-top: calc(54px + env(safe-area-inset-top, 0px)); }
+.band.dark { background: var(--ink); color: var(--cream); }
+.band.light { background: var(--cream); color: var(--text-on-cream); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.eyebrow { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; font-weight: 400; margin: 0 0 14px; }
+.dark .eyebrow { color: var(--aqua); } .light .eyebrow { color: var(--teal); }
+h1, h2 { font-family: var(--display); font-weight: 500; line-height: 1.04; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(46px, 8vw, 104px); }
+h2 { font-size: clamp(34px, 4.6vw, 58px); }
+h3 { font-size: 21px; font-weight: 500; line-height: 1.25; margin: 0; }
+p { margin: 0; }
+.lead { font-size: clamp(19px, 2.1vw, 24px); line-height: 1.38; max-width: 34em; }
+.dark .body, .dark .lead { color: var(--soft-on-ink); } .light .body, .light .lead { color: var(--soft-on-cream); }
+.rule { width: 64px; height: 3px; background: var(--orange); margin: 26px 0; }
+.source { font-size: 13.5px; margin-top: 18px; }
+.dark .source { color: var(--muted-on-ink); } .light .source { color: var(--muted-on-cream); }
+.num { font-weight: 500; font-variant-numeric: tabular-nums; }
+.head { display: flex; flex-direction: column; gap: 0; margin-bottom: clamp(24px, 3.4vw, 40px); }
+
+/* top bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(14, 42, 42, .94); border-bottom: 1px solid var(--line-on-ink); }
+.bar .wrap { display: flex; align-items: center; gap: 20px; height: 54px; }
+.brand { font-family: var(--display); font-size: 22px; font-weight: 600; color: var(--cream); white-space: nowrap; }
+.brand span { color: var(--gold); }
+.nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: var(--soft-on-ink); text-decoration: none; font-size: 14px; padding: 8px 12px; white-space: nowrap; border-bottom: 2px solid transparent; }
+.nav a:hover, .nav a.on { color: var(--cream); border-bottom-color: var(--orange); }
+
+/* hero */
+.hero { padding-block: clamp(36px, 6vw, 72px) clamp(40px, 6vw, 72px); }
+.facts4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line-on-ink); border: 1px solid var(--line-on-ink); margin-top: clamp(26px, 4vw, 44px); }
+.facts4 div { background: var(--ink); padding: 18px 20px 20px; min-width: 0; }
+.facts4 b { display: block; font-size: clamp(26px, 3.4vw, 40px); font-weight: 500; color: var(--aqua); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.facts4 span { display: block; font-size: 14.5px; color: var(--soft-on-ink); margin-top: 6px; line-height: 1.35; }
+
+/* segmented control */
+.seg { display: inline-flex; border: 1px solid var(--line-on-ink); }
+.light .seg { border-color: var(--line-on-cream); }
+.seg button { background: none; border: 0; padding: 10px 18px; font-size: 15px; font-weight: 400; color: var(--soft-on-ink); }
+.light .seg button { color: var(--soft-on-cream); }
+.seg button[aria-pressed="true"] { background: var(--teal); color: var(--cream); font-weight: 500; }
+
+/* view stage with hotspots */
+.stage-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; }
+.stage { position: relative; width: 100%; aspect-ratio: 1600 / 821; background: #08201f; overflow: hidden; }
+.stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .6s ease; }
+.stage img[hidden] { display: block !important; opacity: 0; pointer-events: none; }
+.spot { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 2px solid #fff; background: rgba(13, 114, 114, .85); padding: 0; display: grid; place-items: center; box-shadow: 0 0 0 0 rgba(255, 255, 255, .6); animation: ping 2.4s ease-out infinite; }
+.spot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+.spot[aria-pressed="true"] { background: var(--orange); animation: none; box-shadow: 0 0 0 6px rgba(224, 120, 24, .35); }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .55); } 70%, 100% { box-shadow: 0 0 0 16px rgba(255, 255, 255, 0); } }
+.caption { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: baseline; border: 1px solid var(--line-on-ink); border-top: 0; padding: 16px 20px 18px; min-height: 84px; }
+.caption b { font-size: 19px; font-weight: 500; color: var(--cream); }
+.caption span { color: var(--soft-on-ink); font-size: 16px; }
+.walk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+.walk div { border-top: 3px solid var(--aqua); padding-top: 12px; min-width: 0; }
+.walk b { font-size: 30px; font-weight: 500; color: var(--cream); font-variant-numeric: tabular-nums; }
+.walk b small { font-size: 16px; font-weight: 400; color: var(--soft-on-ink); margin-left: 6px; }
+.walk span { display: block; font-size: 15px; color: var(--soft-on-ink); }
+
+/* where the units are */
+.where { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.frame-box { position: relative; background: var(--paper); border: 1px solid var(--line-on-cream); overflow: hidden; }
+.frame-box img { width: 100%; height: auto; }
+.frame-box .mark { position: absolute; border: 3px solid var(--mark); border-radius: 6px; animation: pulse 1.8s ease-out infinite; pointer-events: none; }
+.frame-box .tag { position: absolute; background: var(--ink); color: var(--cream); font-size: 14px; font-weight: 500; padding: 6px 12px; white-space: nowrap; pointer-events: none; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(229, 64, 46, .6); } 80%, 100% { box-shadow: 0 0 0 16px rgba(229, 64, 46, 0); } }
+.pane[hidden] { display: none !important; }
+.keyplan { display: flex; justify-content: center; padding: 18px; }
+.keyplan img { width: min(100%, 420px); }
+.facts { display: flex; flex-direction: column; }
+.fact { padding: 15px 0; border-bottom: 1px solid var(--line-on-cream); }
+.dark .fact { border-bottom-color: var(--line-on-ink); }
+.fact .v { font-size: 24px; font-weight: 500; color: var(--teal); line-height: 1.15; }
+.dark .fact .v { color: var(--aqua); }
+.fact .t { font-size: 15.5px; color: var(--soft-on-cream); margin-top: 4px; }
+.dark .fact .t { color: var(--soft-on-ink); }
+
+/* units */
+.tbl-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 660px; }
+th { font-size: 14px; font-weight: 500; text-align: left; padding: 11px 14px; background: var(--teal); color: var(--cream); white-space: nowrap; }
+td { font-size: 16px; padding: 12px 14px; border-bottom: 1px solid var(--line-on-ink); color: var(--cream); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.r, th.r { text-align: right; }
+tr.pair td { color: var(--gold); font-weight: 500; }
+tr[hidden] { display: none; }
+.pill { display: inline-block; font-size: 12.5px; letter-spacing: .04em; padding: 2px 9px; border: 1px solid currentColor; border-radius: 999px; margin-left: 8px; font-weight: 400; }
+.units-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 30px; }
+.type { border: 1px solid var(--line-on-ink); display: flex; flex-direction: column; min-width: 0; }
+.type .plan { background: #fff; border: 0; padding: 0; display: block; width: 100%; position: relative; }
+.type .plan img { width: 100%; height: auto; }
+.type .plan span { position: absolute; right: 10px; bottom: 10px; background: var(--ink); color: var(--cream); font-size: 13px; padding: 5px 10px; }
+.type .info { padding: 20px 22px 22px; display: grid; grid-template-columns: 1fr auto; gap: 14px 20px; }
+.type h3 { color: var(--cream); }
+.type .price { font-size: 30px; font-weight: 500; color: var(--aqua); line-height: 1.1; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.type ul { margin: 0; padding: 0; list-style: none; grid-column: 1 / -1; color: var(--soft-on-ink); font-size: 15.5px; display: grid; gap: 6px; }
+.type ul li { padding-left: 16px; position: relative; }
+.type ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; background: var(--aqua); }
+.qr { text-align: center; }
+.qr img { width: 104px; height: 104px; background: #fff; padding: 5px; }
+.qr span { display: block; font-size: 12px; color: var(--muted-on-ink); margin-top: 4px; letter-spacing: .04em; }
+.pairbox { margin-top: 24px; border: 1px solid var(--gold); padding: 22px 24px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 40px; align-items: center; }
+.pairbox h3 { color: var(--gold); font-size: 23px; }
+.pairbox .sum { font-size: clamp(30px, 4vw, 44px); font-weight: 500; color: var(--cream); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.pairbox .sum small { font-size: 17px; font-weight: 300; color: var(--soft-on-ink); display: block; margin-top: 6px; }
+
+/* district map */
+.map-tools { display: flex; gap: 12px 18px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--line-on-cream); background: var(--paper); color: var(--soft-on-cream); padding: 8px 14px; font-size: 14.5px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; }
+.chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.mapgrid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+.map { position: relative; height: min(64vh, 620px); min-height: 380px; overflow: hidden; background: #ddd5c3; border: 1px solid var(--line-on-cream); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.map.drag { cursor: grabbing; }
+.map-inner { position: absolute; left: 0; top: 0; width: 2000px; height: 1042px; transform-origin: 0 0; will-change: transform; }
+.map-inner > img { width: 2000px; height: 1042px; max-width: none; pointer-events: none; }
+.map-inner svg { position: absolute; inset: 0; width: 2000px; height: 1042px; pointer-events: none; overflow: visible; }
+.pin { position: absolute; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid #fff; transform: translate(-50%, -50%) scale(calc(1 / var(--k, 1))); box-shadow: 0 2px 6px rgba(0, 0, 0, .45); }
+.pin.done { background: var(--teal); } .pin.build { background: var(--orange); }
+.pin.sel { width: 30px; height: 30px; border-width: 3px; z-index: 3; box-shadow: 0 0 0 6px rgba(14, 42, 42, .35); }
+.pin[hidden] { display: none; }
+.poi { position: absolute; transform: translate(-50%, -100%) scale(calc(1 / var(--k, 1))); transform-origin: 50% 100%; background: var(--ink); color: var(--cream); font-size: 13px; font-weight: 400; padding: 5px 10px 6px; white-space: nowrap; pointer-events: none; border-bottom: 3px solid var(--aqua); }
+.poi b { font-weight: 500; color: var(--gold); margin-left: 6px; }
+.poi.home { background: var(--gold); color: var(--ink); font-weight: 500; border-bottom-color: var(--ink); font-size: 14px; }
+.poi[hidden] { display: none; }
+.zoom { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; z-index: 5; }
+.zoom button { width: 44px; height: 44px; background: var(--ink); color: var(--cream); border: 0; font-size: 22px; line-height: 1; }
+.zoom button.txt { width: auto; height: 38px; font-size: 13.5px; padding: 0 12px; }
+.card { background: var(--paper); border: 1px solid var(--line-on-cream); display: flex; flex-direction: column; min-width: 0; }
+.card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e6dfd0; }
+.card .in { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; }
+.card h3 { color: var(--text-on-cream); }
+.card .dev { font-size: 14px; color: var(--muted-on-cream); }
+.card dl { margin: 6px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 15px; }
+.card dt { color: var(--muted-on-cream); } .card dd { margin: 0; font-weight: 400; color: var(--text-on-cream); }
+.card .hint { color: var(--soft-on-cream); font-size: 15px; }
+.st { display: inline-flex; align-items: center; gap: 7px; }
+.st i { width: 9px; height: 9px; border-radius: 50%; }
+.near { margin-top: 26px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px 22px; }
+.near button { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; background: none; border: 0; border-bottom: 1px solid var(--line-on-cream); padding: 9px 0; text-align: left; font-size: 15.5px; color: var(--text-on-cream); }
+.near button span:last-child { color: var(--muted-on-cream); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 14px; }
+
+/* now gallery */
+.rail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+.shot { flex: none; width: min(78vw, 420px); scroll-snap-align: start; background: none; border: 0; padding: 0; text-align: left; }
+.shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.shot b { display: block; font-size: 16.5px; font-weight: 500; color: var(--cream); margin-top: 10px; }
+.shot span { display: block; font-size: 14px; color: var(--muted-on-ink); }
+
+/* build status + deal */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); }
+.progress { height: 14px; background: var(--line-on-cream); margin: 14px 0 8px; position: relative; }
+.progress i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--teal); }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 18px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; }
+.steps li::before { content: counter(s); grid-row: 1 / 3; width: 44px; height: 44px; display: grid; place-items: center; background: var(--teal); color: var(--cream); font-weight: 500; font-size: 19px; }
+.steps b { font-weight: 500; font-size: 18px; }
+.steps span { color: var(--soft-on-cream); font-size: 15.5px; }
+
+/* contacts */
+.contact { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.gold { color: var(--gold); }
+.tel { font-size: clamp(22px, 2.6vw, 30px); color: var(--gold); font-weight: 400; user-select: all; -webkit-user-select: all; }
+.btns { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
+.btn { display: inline-block; font-size: 17px; font-weight: 500; padding: 13px 30px; border-radius: 999px; border: 2px solid var(--gold); color: var(--gold); text-decoration: none; background: none; }
+.btn.solid { background: var(--gold); color: var(--ink); }
+.me { background: var(--teal); padding: 36px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.me img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 4px solid var(--gold); background: var(--teal-deep); margin-bottom: 12px; }
+.me .name { font-family: var(--display); font-size: 34px; font-weight: 500; color: var(--cream); line-height: 1.1; }
+.me p { color: var(--tint-on-teal); font-size: 15.5px; }
+.fine { font-size: 13px; color: var(--muted-on-ink); margin-top: 34px; max-width: 70em; }
+
+/* lightbox */
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(6, 20, 20, .94); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); }
+.lb[hidden] { display: none; }
+.lb img { max-width: 100%; max-height: calc(100vh - 110px); object-fit: contain; background: #fff; }
+.lb p { color: var(--soft-on-ink); font-size: 15px; margin-top: 12px; text-align: center; }
+.lb button { position: absolute; right: max(14px, env(safe-area-inset-right, 0px)); top: max(14px, env(safe-area-inset-top, 0px)); width: 48px; height: 48px; background: var(--gold); color: var(--ink); border: 0; font-size: 24px; line-height: 1; }
+
+@media (max-width: 860px) {
+  .facts4 { grid-template-columns: repeat(2, 1fr); }
+  .where, .two, .contact, .mapgrid, .pairbox { grid-template-columns: minmax(0, 1fr); }
+  .types { grid-template-columns: minmax(0, 1fr); }
+  .walk { grid-template-columns: minmax(0, 1fr); }
+  .caption { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .spot, .frame-box .mark { animation: none; } html { scroll-behavior: auto; } }
+</style>
+
+<header class="bar"><div class="wrap">
+  <div class="brand">Flatmarket <span>Dubai</span></div>
+  <nav class="nav" id="nav">
+    <a href="#view">Вид</a><a href="#where">Где квартиры</a><a href="#units">Квартиры</a><a href="#district">Район</a><a href="#now">Сейчас</a><a href="#deal">Сделка</a><a href="#contact">Контакты</a>
+  </nav>
+</div></header>
+
+<section class="band dark hero" id="top"><div class="wrap">
+  <p class="eyebrow">Dubai Hills Estate · переуступка · декабрь 2026</p>
+  <h1>Palace Residences</h1>
+  <div class="rule"></div>
+  <p class="lead">Шесть угловых квартир в корпусе 2 от Emaar. Окна смотрят на бассейн, парк и лагуну, дома напротив нет.</p>
+  <div class="facts4">
+    <div><b>6</b><span>квартир: три с 2 спальнями и три с 3 спальнями</span></div>
+    <div><b>60 %</b><span>цены застройщика уже оплачено по каждой</span></div>
+    <div><b>2 кв. 2028</b><span>сдача по договору</span></div>
+    <div><b>73,6 %</b><span>готовность стройки, инспекция DLD 30.11.2026</span></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="view" style="padding-top:0"><div class="wrap">
+  <div class="stage-top">
+    <div><p class="eyebrow">Вид из квартиры</p><h2>Что видно с балкона</h2></div>
+    <div class="seg" role="group" aria-label="Время суток"><button id="t-day" aria-pressed="true">День</button><button id="t-sun" aria-pressed="false">Закат</button></div>
+  </div>
+  <div class="stage" id="stage">
+    <img id="im-day" src="img/view-day.jpg" alt="Вид на бассейн и парк днём, рендер Emaar">
+    <img id="im-sun" src="img/view-sunset.jpg" alt="Вид на парк на закате, рендер Emaar" hidden>
+  </div>
+  <div class="caption" id="cap"><b></b><span></span></div>
+  <div class="walk">
+    <div><b>3<small>мин пешком</small></b><span>Splash Park, около 240 м</span></div>
+    <div><b>3<small>мин пешком</small></b><span>ресторан в парке, около 200 м</span></div>
+    <div><b>5<small>мин пешком</small></b><span>вход в Dubai Hills Mall, около 500 м</span></div>
+  </div>
+  <p class="source">Рендеры Emaar. Расстояния измерены по карте от участка дома; время указано для прямого выхода с подиума в парк, который откроется со сдачей дома. Пока идёт стройка, путь в обход длиннее.</p>
+</div></section>
+
+<section class="band light" id="where"><div class="wrap">
+  <div class="head"><p class="eyebrow">Где расположены квартиры</p><h2>Торец крыла корпуса 2, самый видовой угол</h2></div>
+  <div class="where">
+    <div>
+      <div class="seg" role="group" aria-label="Показать" style="margin-bottom:14px">
+        <button data-pane="p-site" aria-pressed="true">Генплан</button><button data-pane="p-facade" aria-pressed="false">Фасад</button><button data-pane="p-floor" aria-pressed="false">Этаж</button>
+      </div>
+      <div class="pane" id="p-site"><div class="frame-box">
+        <img src="img/siteplan.jpg" alt="Генплан Palace Residences: квартиры в красной рамке в корпусе 2">
+        <div class="mark" style="left:36.9%;top:27.1%;width:7.9%;height:30.5%"></div>
+        <div class="tag" style="right:3%;top:61%">3 и 2 спальни · вид на парк и лагуну</div>
+      </div></div>
+      <div class="pane" id="p-facade" hidden><div class="frame-box">
+        <img src="img/facade.jpg" alt="Вид на башни из парка: угол с квартирами в красной рамке">
+        <div class="mark" style="left:29.4%;top:1.6%;width:11%;height:40.7%"></div>
+        <div class="tag" style="left:41.5%;top:14%">Угловой стояк · 6 квартир</div>
+      </div></div>
+      <div class="pane" id="p-floor" hidden><div class="frame-box keyplan"><img src="img/keyplan.jpg" alt="План этажа, уровни 2–15: X03 в торце крыла, X02 рядом"></div></div>
+      <p class="source">Генплан, рендер и план этажа: Emaar. Рамка на фасаде поставлена по отметке брокера.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="v">Корпус 2</div><div class="t">Из трёх корпусов только у второго крыло смотрит вдоль 50-метрового бассейна прямо на парк, лагуну и Splash Park.</div></div>
+      <div class="fact"><div class="v">Стояк X02 / X03</div><div class="t">Две крайние квартиры крыла на каждом этаже: X03 с 3 спальнями в торце, X02 с 2 спальнями рядом.</div></div>
+      <div class="fact"><div class="v">Средние этажи</div><div class="t">По плану застройщика этот стояк идёт со 2 по 15 этаж; наши шесть квартир на средних. Номера даём по запросу.</div></div>
+      <div class="fact"><div class="v">Два направления</div><div class="t">Гостиная и главная спальня выходят на парк; у X03 есть второй свет на боковые лужайки.</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band dark" id="units"><div class="wrap">
+  <div class="head"><p class="eyebrow">Шесть квартир</p><h2>Цены собственника по каждой квартире</h2></div>
+  <div class="units-top">
+    <div class="seg" role="group" aria-label="Тип квартиры"><button data-f="all" aria-pressed="true">Все</button><button data-f="2" aria-pressed="false">2 спальни</button><button data-f="3" aria-pressed="false">3 спальни</button></div>
+  </div>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>Квартира</th><th>Этаж</th><th class="r">Площадь</th><th class="r">Цена, AED</th><th class="r">AED / м²</th><th class="r">Оплачено</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p class="source">Цены запрашиваемые, сведения собственника. Площадь общая: квартира и балконы, по планам Emaar. Сбор DLD 4 % и сбор застройщика за переуступку покупатель платит отдельно.</p>
+
+  <div class="types">
+    <article class="type">
+      <button class="plan" data-zoom="img/plan-2br.jpg" data-cap="2 спальни, тип C.2 · план Emaar"><img src="img/plan-2br.jpg" alt="Планировка 2 спальни, тип C.2"><span>Увеличить</span></button>
+      <div class="info">
+        <div><h3>2 спальни · тип C.2</h3><div class="price">от 3 343 630 AED</div></div>
+        <div class="qr"><img src="img/qr-2br.png" alt="QR разрешения Trakheesi"><span>Trakheesi</span></div>
+        <ul><li>103,9 м²: квартира 93,8 м² и два балкона 10,1 м²</li><li>Главная спальня с гардеробной, постирочная, кухня-столовая открытая</li><li>1 парковочное место, по данным застройщика</li></ul>
+      </div>
+    </article>
+    <article class="type">
+      <button class="plan" data-zoom="img/plan-3br.jpg" data-cap="3 спальни с комнатой персонала, тип A.2 · план Emaar"><img src="img/plan-3br.jpg" alt="Планировка 3 спальни, тип A.2"><span>Увеличить</span></button>
+      <div class="info">
+        <div><h3>3 спальни · тип A.2</h3><div class="price">от 4 948 589 AED</div></div>
+        <div class="qr"><img src="img/qr-3br.png" alt="QR разрешения Trakheesi"><span>Trakheesi</span></div>
+        <ul><li>143,3 м²: квартира 126,3 м² и два балкона 17,0 м²</li><li>Гостиная-столовая 5,6 × 4,4 м, главный балкон 4,9 × 3,8 м</li><li>Комната персонала с санузлом, гостевой санузел</li><li>2 парковочных места, по данным застройщика</li></ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="pairbox">
+    <div><h3>Пара на одном этаже</h3><p class="body" style="margin-top:8px">X02 и X03 на одном из средних этажей свободны обе. У них общая стена, по плану она не несущая. Вместе это резиденция на весь торец крыла: 5 спален, комната персонала, 4 балкона. Объединение согласует Emaar при сдаче.</p></div>
+    <div class="sum">8 346 974 AED<small>≈ 247 м² · 3 369 182 + 4 977 792 AED</small></div>
+  </div>
+</div></section>
+
+<section class="band light" id="district"><div class="wrap">
+  <div class="head"><p class="eyebrow">Район Dubai Hills Estate</p><h2>Что рядом и какие дома вокруг</h2></div>
+  <div class="map-tools">
+    <div class="chips" id="chips">
+      <button class="chip" data-s="all" aria-pressed="true">Все дома</button>
+      <button class="chip" data-s="done" aria-pressed="false"><i style="background:var(--teal)"></i>Сданы</button>
+      <button class="chip" data-s="build" aria-pressed="false"><i style="background:var(--orange)"></i>Строятся</button>
+      <button class="chip" data-s="sale" aria-pressed="false">В продаже у застройщика</button>
+    </div>
+  </div>
+  <div class="mapgrid">
+    <div class="map" id="map" aria-label="Карта района: тяните, чтобы сдвинуть; сводите пальцы, чтобы приблизить">
+      <div class="map-inner" id="inner">
+        <img src="img/masterplan.jpg" alt="Генплан Dubai Hills Estate, Emaar">
+        <svg viewBox="0 0 2000 1042" aria-hidden="true">
+          <g fill="none" stroke="#0E2A2A" stroke-width="5" stroke-linecap="round" opacity=".9">
+            <path d="M380 300 C384 280 392 250 395 232"/><path d="M366 300 C340 270 290 245 240 240"/>
+          </g>
+          <g fill="none" stroke="#E2B979" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 7">
+            <path d="M380 300 C384 280 392 250 395 232"/><path d="M366 300 C340 270 290 245 240 240"/>
+          </g>
+        </svg>
+      </div>
+      <div class="zoom"><button id="z-in" aria-label="Приблизить">+</button><button id="z-out" aria-label="Отдалить">−</button><button id="z-home" class="txt">У дома</button><button id="z-all" class="txt">Весь район</button></div>
+    </div>
+    <aside class="card" id="card" aria-live="polite"></aside>
+  </div>
+  <p class="source">Карта: генплан Emaar. Положение домов нанесено по координатам с точностью около 50 м. Статусы, сроки и цены «от» — по каталогу и прайсам застройщиков на декабрь 2026; перед сделкой сверяем.</p>
+  <h3 style="margin-top:34px">Ближайшие дома</h3>
+  <div class="near" id="near"></div>
+</div></section>
+
+<section class="band dark" id="now"><div class="wrap">
+  <div class="head"><p class="eyebrow">Район сейчас</p><h2>Как это выглядит вживую</h2></div>
+  <div class="rail" id="rail"></div>
+  <p class="source">Фото 29.11.2026 — съёмка брокера у Splash Park. Кадры с воздуха — Emaar, январь 2025.</p>
+</div></section>
+
+<section class="band light" id="deal"><div class="wrap">
+  <div class="two">
+    <div>
+      <p class="eyebrow">Стройка</p><h2>Готово почти три четверти дома</h2>
+      <div class="rule"></div>
+      <div class="num" style="font-size:44px;line-height:1.1;color:var(--teal)">73,59 %</div>
+      <div class="progress" role="img" aria-label="Готовность 73,59 %"><i style="width:73.59%"></i></div>
+      <p class="body">Готовность по последней инспекции DLD от 30.11.2026, всего инспекций 8.</p>
+      <div class="facts" style="margin-top:14px">
+        <div class="fact"><div class="v">30.04.2028</div><div class="t">Ожидаемое завершение по реестру DLD. Стройка начата 30.03.2024.</div></div>
+        <div class="fact"><div class="v">Проект DLD № 2884</div><div class="t">Статус «активный». Эскроу-счёт в Mashreq Bank. В проекте 962 квартиры в трёх башнях.</div></div>
+        <div class="fact"><div class="v">≈ 194–215 AED / м² в год</div><div class="t">Сервисный сбор, оценка застройщика (18–20 AED за кв. фут).</div></div>
+      </div>
+      <p class="source">Источник: реестр проектов DLD, данные Emaar.</p>
+    </div>
+    <div>
+      <p class="eyebrow">Как проходит сделка</p><h2>Переуступка за четыре шага</h2>
+      <div class="rule"></div>
+      <ol class="steps">
+        <li><b>Бронь</b><span>Согласуем квартиру и цену, подписываем соглашение о переуступке, вносите депозит.</span></li>
+        <li><b>Согласие застройщика</b><span>Emaar выдаёт разрешение и переводит договор купли-продажи на ваше имя. Сбор застройщика за переуступку.</span></li>
+        <li><b>Регистрация</b><span>Запись Oqood в Земельном департаменте переоформляется на вас. Сбор DLD 4 % платит покупатель.</span></li>
+        <li><b>Остаток по графику</b><span>60 % уже оплачено. Остальное вы платите Emaar по его графику до сдачи во 2 квартале 2028.</span></li>
+      </ol>
+      <p class="source">Квартиры можно взять по одной или пакетом. Отделка от Palace, без мебели.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band dark" id="contact"><div class="wrap">
+  <div class="contact">
+    <div>
+      <p class="eyebrow">Flatmarket Dubai</p>
+      <h2>Номера квартир и расчёт сделки пришлю в день запроса</h2>
+      <div class="rule"></div>
+      <p class="tel">+971 56 155 9029</p>
+      <p class="tel" style="font-size:20px">info@flatmarket.ru</p>
+      <div class="btns">
+        <a class="btn solid" href="https://wa.me/971561559029" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn" href="https://t.me/flatmarket_dubai" target="_blank" rel="noopener">Telegram @flatmarket_dubai</a>
+      </div>
+    </div>
+    <div class="me">
+      <img src="img/vitaly.jpg" alt="Виталий Дьяченко">
+      <div class="name">Виталий Дьяченко</div>
+      <p class="gold" style="color:var(--gold)">RERA № 50128</p>
+      <p>В недвижимости с 2013 года</p>
+      <p>Брокер полного цикла: покупка, переуступка, продажа, аренда</p>
+    </div>
+  </div>
+  <p class="fine">Цены запрашиваемые и не включают сбор DLD и сбор застройщика. Площади, виды и сроки — по данным застройщика и могут измениться. Материал не является офертой или финансовой рекомендацией.</p>
+</div></section>
+
+<div class="lb" id="lb" hidden><button id="lb-x" aria-label="Закрыть">×</button><div><img id="lb-img" alt=""><p id="lb-cap"></p></div></div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const fmt = (n) => Math.round(n).toLocaleString('ru-RU').replace(/ /g, ' ');
+
+/* ---------- top navigation: smooth scroll inside the page ---------- */
+$$('#nav a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const t = $(a.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+
+/* ---------- view with hotspots ---------- */
+const SPOTS = {
+  day: [
+    [55, 72, 'Бассейн 50 м', 'Подиум между корпусами 1 и 2. Это передний план вашего вида.'],
+    [33, 66, 'Лужайки подиума', 'Газоны, беседки и зоны барбекю на уровне подиума, с прямым спуском в парк.'],
+    [45, 38, 'Парк Dubai Hills', '180 000 м² зелени сразу за домом: дорожки для бега и велосипеда, лагуна, Splash Park, ресторан.'],
+    [22, 24, 'Дома у парка', 'Сданные дома Emaar на другой стороне парка. Между ними и вами только деревья.'],
+    [85, 30, 'Башня Palace', 'Соседнее крыло комплекса. Балконы по всему периметру, отделка от Palace.'],
+  ],
+  sun: [
+    [49, 35, 'Burj Khalifa и Downtown', 'На горизонте, около 12 минут на машине по Al Khail Road.'],
+    [40, 62, 'Парк Dubai Hills', 'Вечером парк подсвечен: дорожки, площадки и лужайки прямо под окнами.'],
+    [57, 73, 'Променад', 'Зелёные террасы и аллея ведут от дома вглубь парка.'],
+    [18, 42, 'Дома у парка', 'Невысокая сданная застройка Emaar по другую сторону парка.'],
+    [83, 52, 'Балконы Palace', 'Глубокие угловые балконы: у 3 спален главный балкон 4,9 × 3,8 м.'],
+  ],
+};
+let mode = 'day';
+function drawSpots() {
+  $$('.spot', $('#stage')).forEach((b) => b.remove());
+  SPOTS[mode].forEach(([x, y, title, text], i) => {
+    const b = document.createElement('button'); b.className = 'spot'; b.style.left = x + '%'; b.style.top = y + '%'; b.setAttribute('aria-label', title); b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', () => { $$('.spot').forEach((o) => o.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); $('#cap b').textContent = title; $('#cap span').textContent = text; });
+    $('#stage').appendChild(b);
+  });
+  $('#cap b').textContent = SPOTS[mode][0][2]; $('#cap span').textContent = SPOTS[mode][0][3];
+}
+function setMode(m) { mode = m; $('#im-day').hidden = m !== 'day'; $('#im-sun').hidden = m !== 'sun'; $('#t-day').setAttribute('aria-pressed', m === 'day'); $('#t-sun').setAttribute('aria-pressed', m === 'sun'); drawSpots(); }
+$('#t-day').addEventListener('click', () => setMode('day')); $('#t-sun').addEventListener('click', () => setMode('sun')); drawSpots();
+
+/* ---------- where: tabs ---------- */
+$$('[data-pane]').forEach((b) => b.addEventListener('click', () => { $$('[data-pane]').forEach((o) => o.setAttribute('aria-pressed', o === b)); $$('.pane').forEach((p) => { p.hidden = p.id !== b.dataset.pane; }); }));
+
+/* ---------- units table ---------- */
+const SQM = 0.092903;
+const UNITS = [
+  { t: 2, name: '2 спальни · X02', sqft: 1118.69, price: 3343630 }, { t: 2, name: '2 спальни · X02', sqft: 1118.69, price: 3369182, pair: 1 }, { t: 2, name: '2 спальни · X02', sqft: 1118.69, price: 3376483 },
+  { t: 3, name: '3 спальни · X03', sqft: 1542.47, price: 4948589 }, { t: 3, name: '3 спальни · X03', sqft: 1542.47, price: 4958323 }, { t: 3, name: '3 спальни · X03', sqft: 1542.47, price: 4977792, pair: 1 },
+];
+$('#rows').innerHTML = UNITS.map((u) => { const m2 = u.sqft * SQM; return `<tr data-t="${u.t}" class="${u.pair ? 'pair' : ''}"><td>${u.name}${u.pair ? '<span class="pill">пара на этаже</span>' : ''}</td><td>средний</td><td class="r">${m2.toFixed(1).replace('.', ',')} м²</td><td class="r">${fmt(u.price)}</td><td class="r">${fmt(u.price / m2)}</td><td class="r">60 %</td></tr>`; }).join('');
+$$('[data-f]').forEach((b) => b.addEventListener('click', () => { $$('[data-f]').forEach((o) => o.setAttribute('aria-pressed', o === b)); $$('#rows tr').forEach((r) => { r.hidden = b.dataset.f !== 'all' && r.dataset.t !== b.dataset.f; }); }));
+
+/* ---------- lightbox ---------- */
+function zoom(src, cap) { $('#lb-img').src = src; $('#lb-cap').textContent = cap || ''; $('#lb').hidden = false; }
+$('#lb-x').addEventListener('click', () => { $('#lb').hidden = true; }); $('#lb').addEventListener('click', (e) => { if (e.target === $('#lb')) $('#lb').hidden = true; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#lb').hidden = true; });
+$$('[data-zoom]').forEach((b) => b.addEventListener('click', () => zoom(b.dataset.zoom, b.dataset.cap)));
+
+/* ---------- district map ---------- */
+// [name, developer, status(done|build), sale(sale|pre|''), completion, price from (AED), x, y on the 2000x1042 plan, metres from Palace, image]
+const PROJECTS = /*PROJECTS*/[];
+const HOME = { x: 381, y: 316 };
+const POIS = [
+  { x: 381, y: 286, html: 'Palace Residences', cls: 'home' },
+  { x: 398, y: 226, html: 'Splash Park и ресторан<b>3 мин</b>', near: 1 }, { x: 238, y: 236, html: 'Dubai Hills Mall<b>5 мин</b>', near: 1 },
+  { x: 760, y: 246, html: 'Парк Dubai Hills', near: 1 }, { x: 880, y: 470, html: "King's College Hospital" },
+  { x: 1265, y: 176, html: 'Школа GEMS' }, { x: 1385, y: 418, html: 'Гольф-клуб<b>5 мин на машине</b>' },
+];
+const map = $('#map'), inner = $('#inner'), IW = 2000, IH = 1042;
+let V = { k: 1, x: 0, y: 0 }, filt = 'all', sel = -1;
+function kMin() { return Math.max(map.clientWidth / IW, map.clientHeight / IH); }
+function apply() {
+  V.k = Math.min(3, Math.max(kMin(), V.k));
+  V.x = Math.min(0, Math.max(map.clientWidth - IW * V.k, V.x)); V.y = Math.min(0, Math.max(map.clientHeight - IH * V.k, V.y));
+  inner.style.transform = `translate(${V.x}px, ${V.y}px) scale(${V.k})`; inner.style.setProperty('--k', V.k);
+  const close = V.k >= kMin() * 1.45; $$('.near-only', inner).forEach((d) => { d.hidden = !close; });   // nearby labels would collide on the overview
+}
+function zoomAt(cx, cy, f) { const k2 = Math.min(3, Math.max(kMin(), V.k * f)); V.x = cx - (cx - V.x) * (k2 / V.k); V.y = cy - (cy - V.y) * (k2 / V.k); V.k = k2; apply(); }
+function focus(px, py, k) { V.k = k; V.x = map.clientWidth / 2 - px * k; V.y = map.clientHeight / 2 - py * k; apply(); }
+PROJECTS.forEach((p, i) => {
+  const b = document.createElement('button'); b.className = 'pin ' + p[2]; b.style.left = p[6] + 'px'; b.style.top = p[7] + 'px'; b.title = p[0]; b.setAttribute('aria-label', p[0]); b.dataset.i = i;
+  b.addEventListener('click', (e) => { e.stopPropagation(); pick(i); }); inner.appendChild(b);
+});
+POIS.forEach((p) => { const d = document.createElement('div'); d.className = 'poi ' + (p.cls || '') + (p.near ? ' near-only' : ''); d.style.left = p.x + 'px'; d.style.top = p.y + 'px'; d.innerHTML = p.html; inner.appendChild(d); });
+const ST = { done: ['Сдан', 'var(--teal)'], build: ['Строится', 'var(--orange)'] };
+function showCard(i) {
+  const c = $('#card');
+  if (i < 0) { c.innerHTML = `<img src="img/towers.jpg" alt="Три башни Palace Residences, рендер Emaar"><div class="in"><h3>Palace Residences Dubai Hills Estate</h3><div class="dev">Emaar · три башни у парка</div><dl><dt>Статус</dt><dd><span class="st"><i style="background:var(--orange)"></i>Строится, 73,6 %</span></dd><dt>Сдача</dt><dd>2 кв. 2028</dd><dt>У застройщика</dt><dd>распродан</dd></dl><p class="hint">Нажмите на точку на карте, чтобы увидеть соседний дом: статус, срок, цену застройщика.</p></div>`; return; }
+  const p = PROJECTS[i], s = ST[p[2]];
+  c.innerHTML = `${p[9] ? `<img src="${p[9]}" alt="${p[0]}, изображение застройщика">` : ''}<div class="in"><h3>${p[0]}</h3><div class="dev">${p[1]} · ${fmt(p[8])} м от Palace</div><dl><dt>Статус</dt><dd><span class="st"><i style="background:${s[1]}"></i>${s[0]}</span></dd>${p[4] ? `<dt>Срок</dt><dd>${p[4]}</dd>` : ''}<dt>У застройщика</dt><dd>${p[3] === 'sale' ? 'в продаже' : p[3] === 'pre' ? 'предпродажа' : 'распродан'}</dd>${p[5] ? `<dt>Цена</dt><dd>от ${(p[5] / 1e6).toFixed(2).replace('.', ',')} млн AED</dd>` : ''}</dl></div>`;
+}
+function pick(i) { sel = i; $$('.pin').forEach((b) => b.classList.toggle('sel', +b.dataset.i === i)); showCard(i); }
+function setFilter(f) { filt = f; $$('#chips .chip').forEach((b) => b.setAttribute('aria-pressed', b.dataset.s === f)); $$('.pin').forEach((b) => { const p = PROJECTS[+b.dataset.i]; b.hidden = !(f === 'all' || (f === 'sale' ? p[3] === 'sale' : p[2] === f)); }); }
+$$('#chips .chip').forEach((b) => b.addEventListener('click', () => setFilter(b.dataset.s)));
+$('#near').innerHTML = PROJECTS.slice(0, 12).map((p, i) => `<button data-n="${i}"><span><span class="st"><i style="background:${ST[p[2]][1]}"></i>${p[0]}</span></span><span>${fmt(p[8])} м</span></button>`).join('');
+$$('#near button').forEach((b) => b.addEventListener('click', () => { const i = +b.dataset.n, p = PROJECTS[i]; setFilter('all'); focus(p[6], p[7], Math.max(V.k, 1.7)); pick(i); map.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+// drag, pinch, buttons
+const pts = new Map(); let pinch = 0, moved = 0;
+map.addEventListener('pointerdown', (e) => { if (e.target.closest('.zoom')) return; map.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; map.classList.add('drag'); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+map.addEventListener('pointermove', (e) => {
+  if (!pts.has(e.pointerId)) return; const prev = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pts.size === 1) { V.x += e.clientX - prev[0]; V.y += e.clientY - prev[1]; moved += Math.abs(e.clientX - prev[0]) + Math.abs(e.clientY - prev[1]); apply(); }
+  else if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), r = map.getBoundingClientRect(); if (pinch > 0) zoomAt((a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top, d / pinch); pinch = d; }
+});
+const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = 0; if (!pts.size) map.classList.remove('drag'); };
+map.addEventListener('pointerup', up); map.addEventListener('pointercancel', up);
+map.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const r = map.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false });
+$('#z-in').addEventListener('click', () => zoomAt(map.clientWidth / 2, map.clientHeight / 2, 1.4)); $('#z-out').addEventListener('click', () => zoomAt(map.clientWidth / 2, map.clientHeight / 2, 1 / 1.4));
+const home = () => focus(HOME.x + 60, HOME.y - 30, Math.max(kMin(), Math.min(2.2, map.clientWidth / 560)));
+$('#z-home').addEventListener('click', home); $('#z-all').addEventListener('click', () => { V.k = kMin(); V.x = 0; V.y = 0; apply(); });
+window.addEventListener('resize', apply);
+showCard(-1); home();
+
+/* ---------- "now" gallery ---------- */
+const SHOTS = [
+  ['img/now-splash-1.jpg', 'Splash Park и жилые дома у парка', 'Фото 29.11.2026'], ['img/now-splash-2.jpg', 'Горки Splash Park, за ними сданные дома', 'Фото 29.11.2026'],
+  ['img/now-site.jpg', 'Стройка у парка, вид от Splash Park на юг', 'Фото 29.11.2026'], ['img/now-park.jpg', 'Парк Dubai Hills с воздуха', 'Emaar, январь 2025'],
+  ['img/now-mall.jpg', 'Dubai Hills Mall', 'Emaar, январь 2025'], ['img/now-golf.jpg', 'Гольф-поле Dubai Hills', 'Emaar, январь 2025'],
+  ['img/now-school.jpg', 'Школа GEMS', 'Emaar, январь 2025'], ['img/now-hospital.jpg', "King's College Hospital London", 'Emaar, январь 2025'],
+];
+$('#rail').innerHTML = SHOTS.map((s) => `<button class="shot" data-zoom="${s[0]}" data-cap="${s[1]} · ${s[2]}"><img src="${s[0]}" alt="${s[1]}"><b>${s[1]}</b><span>${s[2]}</span></button>`).join('');
+$$('#rail .shot').forEach((b) => b.addEventListener('click', () => zoom(b.dataset.zoom, b.dataset.cap)));
+</script>
